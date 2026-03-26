@@ -1,0 +1,259 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #a2c2e4, #e0e0e0);
+    animation: backgroundAnimation 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+@keyframes backgroundAnimation {
+    0% {
+        background-color: #a2c2e4;
+    }
+    50% {
+        background-color: #d1e7f0;
+    }
+    100% {
+        background-color: #a2c2e4;
+    }
+}
+
+.chat-container {
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparent background */
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Prevent overflow */
+}
+
+.chat-box {
+    padding: 10px;
+    height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid #ccc;
+    position: relative; /* For scrollbar styling */
+}
+
+/* Custom scrollbar */
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+.chat-message {
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 12px;
+    max-width: 80%;
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.user {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+}
+
+.user:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.bot {
+    background-color: #e9ecef;
+    color: black;
+    align-self: flex-start;
+}
+
+.bot:hover {
+    background-color: #d3d3d3; /* Slightly darker gray on hover */
+}
+
+.typing-indicator {
+    font-style: italic;
+    color: gray;
+    margin: 5px 0;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: none;
+    border-top: 1px solid #ccc;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    outline: none; /* Remove outline */
+    transition: border-color 0.3s ease; /* Smooth transition */
+}
+
+input[type="text"]:focus {
+    border-color: #007bff; /* Change border color on focus */
+}
+
+button {
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 12px; /* Rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 450px) {
+    .chat-container {
+        width: 90%; /* Full width on small screens */
+    }
+}
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --gray-color: #e9ecef;
+    --gray-hover: #d3d3d3;
+    --font-family: 'Arial', sans-serif;
+    --background-color: #f0f0f0;
+    --border-color: #ccc;
+    --message-bg-user: #007bff;
+    --message-bg-bot: #e9ecef;
+  }
+  
+  body {
+    font-family: var(--font-family);
+    background-color: var(--background-color); /* Subtle background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  .chat-container {
+    background: #fff; /* White container */
+    border-radius: 20px; /* More rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); /* Softer shadow */
+    width: 100%;
+    max-width: 450px; /* Wider for more comfortable chat */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .chat-message-container {
+    padding: 15px; /* More padding for better readability */
+    height: 400px; /* Larger height for more messages */
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+  
+  /* Custom Scrollbar */
+  .chat-message-container::-webkit-scrollbar {
+    width: 10px; /* Wider scrollbar */
+  }
+  
+  .chat-message-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+  }
+  
+  .chat-message-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+  }
+  
+  .chat-message {
+    margin: 8px 0;
+    padding: 12px 18px; /* More padding for comfortable reading */
+    border-radius: 16px; /* Rounded corners for messages */
+    max-width: 80%;
+    transition: background-color 0.3s ease;
+    word-break: break-word; /* Allow long words to break */
+  }
+  
+  .user, .bot {
+    padding: 12px 18px;
+    border-radius: 16px;
+    max-width: 80%;
+    transition: background-color 0.3s ease;
+  }
+  
+  .user {
+    background-color: var(--message-bg-user); /* User message color */
+    color: #fff;
+    align-self: flex-end;
+    &:hover {
+      background-color: #0050b3; /* Darker blue on hover */
+    }
+  }
+  
+  .bot {
+    background-color: var(--message-bg-bot); /* Bot message color */
+    color: #333;
+    align-self: flex-start;
+    &:hover {
+      background-color: #ddd; /* Slightly darker gray on hover */
+    }
+  }
+  
+  .typing-indicator {
+    font-style: italic;
+    color: gray;
+    margin: 5px 0;
+  }
+  
+  .input-area {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .input-area input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 12px 0 0 12px; /* Rounded corners */
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  
+  .input-area input[type="text"]:focus {
+    border-color: var(--primary-color); /* Change border color on focus */
+  }
+  
+  .input-area button {
+    padding: 12px 15px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 0 12px 12px 0; /* Rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .input-area button:hover {
+    background-color: var(--primary-hover); /* Darker blue on hover */
+  }
+  
+  /* Media Queries for responsiveness */
+  @media (max-width: 450px) {
+    .chat-container {
+      width: 90%;
+    }
+  }
